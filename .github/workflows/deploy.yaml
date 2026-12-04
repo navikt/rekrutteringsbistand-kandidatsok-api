@@ -6,7 +6,7 @@ jobs:
     uses: navikt/toi-github-actions-workflows/.github/workflows/build-and-deploy.yaml@v19
     with:
       java-version: '25'
-      deploy-to-dev-if-branch-name-is: 'b78-i-kandidatsok'
+      deploy-to-dev-if-branch-name-is: 'tillat_jobbsokerinfo_for_alle'
       baseimage-tagged-ref: 'europe-north1-docker.pkg.dev/cgr-nav/pull-through/nav.no/jre:openjdk-25'
     permissions:
       contents: read
