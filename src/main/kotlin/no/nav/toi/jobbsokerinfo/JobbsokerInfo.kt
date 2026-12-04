@@ -110,15 +110,6 @@ fun handleJobbsokerInfoFraOpensearch(
     val treffFraOpensearch = openSearchClient.hentJobbsokerInfo(fodselsnumre)
         .hits().hits().mapNotNull { it.source() }
 
-    val utilgjengeligJobbsoker = treffFraOpensearch.firstOrNull { source ->
-        val orgEnhet = source.get("orgenhet")?.takeIf { !it.isNull }?.asString()
-        val veileder = source.get("veilederIdent")?.takeIf { !it.isNull }?.asString()
-        !authenticatedUser.harTilgangTilBruker(orgEnhet, veileder, modiaKlient)
-    }
-    if (utilgjengeligJobbsoker != null) {
-        throw ForbiddenResponse()
-    }
-
     val treff = treffFraOpensearch
         .associateBy { it.get("fodselsnummer").asString() }
 

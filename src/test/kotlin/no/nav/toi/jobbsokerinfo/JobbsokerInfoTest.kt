@@ -275,7 +275,7 @@ class JobbsokerInfoTest {
     }
 
     @Test
-    fun `nekter jobbsokerrettet når kandidaten er utenfor egen tilgang`() {
+    fun `Tillater jobbsokerrettet selv om kandidaten er utenfor eget kontor eller veileder`() {
         stubModiaDecorator(enheter = listOf("1234"))
         stubOpensearch(
             opensearchSvar(
@@ -295,11 +295,11 @@ class JobbsokerInfoTest {
 
         val response = post("""{"fodselsnumre":["00000000033"]}""", gruppe = Gruppe.Jobbsøkerrettet)
 
-        assertEquals(HTTP_FORBIDDEN, response.statusCode())
+        assertEquals(HTTP_OK, response.statusCode())
     }
 
     @Test
-    fun `nekter hele batchen når en kandidat er utenfor egen tilgang`() {
+    fun `Tillater hele batchen selv om en kandidat er utenfor eget kontor eller veileder`() {
         stubModiaDecorator(enheter = listOf("1234"))
         stubOpensearch(
             opensearchSvar(
@@ -330,7 +330,7 @@ class JobbsokerInfoTest {
 
         val response = post("""{"fodselsnumre":["00000000035","00000000036"]}""", gruppe = Gruppe.Jobbsøkerrettet)
 
-        assertEquals(HTTP_FORBIDDEN, response.statusCode())
+        assertEquals(HTTP_OK, response.statusCode())
     }
 
     private fun autorisasjonsCaser() = listOf(
