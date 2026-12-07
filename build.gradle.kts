@@ -10,7 +10,7 @@ plugins {
 group = "no.nav"
 version = "1.0-SNAPSHOT"
 
-val mockOAuth2ServerVersion = "7.0.2"
+val mockOAuth2ServerVersion = "8.0.0"
 val javalinVersion = "7.3.0"
 val javalinOpenApiVersion = "7.3.0"
 val junitVersion = "6.1.3"
