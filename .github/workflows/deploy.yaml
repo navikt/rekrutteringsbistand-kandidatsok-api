@@ -3,7 +3,7 @@ on: [ push, workflow_dispatch ]
 
 jobs:
   call-build-and-deploy:
-    uses: navikt/toi-github-actions-workflows/.github/workflows/build-and-deploy.yaml@v19
+    uses: navikt/toi-github-actions-workflows/.github/workflows/build-and-deploy.yaml@v20
     with:
       java-version: '25'
       deploy-to-dev-if-branch-name-is: 'tillat_jobbsokerinfo_for_alle'
