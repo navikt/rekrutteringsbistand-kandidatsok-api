@@ -17,10 +17,17 @@ spec:
     path: /internal/ready
   resources:
     limits:
-      memory: 4096Mi
+      memory: {{memoryLimit}}
     requests:
-      cpu: 200m
-      memory: 2048Mi
+      cpu: {{cpuRequest}}
+      memory: {{memoryRequest}}
+  replicas:
+    min: {{minReplicas}}
+    max: {{maxReplicas}}
+    scalingStrategy:
+      cpu:
+        thresholdPercentage: 75
+      scaleUpStabilizationWindowSeconds: 300
   azure:
     application:
       enabled: true

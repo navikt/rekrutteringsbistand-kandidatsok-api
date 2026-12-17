@@ -14,5 +14,10 @@
     "modiaContextHolderUrl": "http://modiacontextholder.personoversikt",
     "modiaContextHolderScope": "api://dev-gcp.personoversikt.modiacontextholder/.default",
     "foresporsel-om-deling-av-cv-api-cluster": "dev-fss",
-    "toiLivshendelseScope": "api://dev-gcp.toi.toi-livshendelse/.default"
+    "toiLivshendelseScope": "api://dev-gcp.toi.toi-livshendelse/.default",
+    "cpuRequest": "50m",
+    "memoryRequest": "768Mi",
+    "memoryLimit": "1536Mi",
+    "minReplicas": 1,
+    "maxReplicas": 2
 }
