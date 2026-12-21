@@ -28,7 +28,7 @@ repositories {
 
 dependencies {
     implementation("io.javalin:javalin:$javalinVersion")
-    implementation("ch.qos.logback:logback-classic:1.6.8")
+    implementation("ch.qos.logback:logback-classic:1.6.10")
     implementation("net.logstash.logback:logstash-logback-encoder:9.0")
     implementation("org.opensearch.client:opensearch-rest-client:3.10.1")
     implementation("org.opensearch.client:opensearch-java:3.11.0")
@@ -37,7 +37,7 @@ dependencies {
     implementation(platform("com.fasterxml.jackson:jackson-bom:2.23.1"))
     implementation("tools.jackson.module:jackson-module-kotlin")
     implementation("com.auth0:java-jwt:4.6.2")
-    implementation("com.auth0:jwks-rsa:0.24.2")
+    implementation("com.auth0:jwks-rsa:0.24.3")
     implementation("io.javalin.community.openapi:javalin-openapi-plugin:$javalinOpenApiVersion")
     implementation("io.javalin.community.openapi:javalin-swagger-plugin:$javalinOpenApiVersion")
     implementation("no.nav.common:audit-log:4.2026.12.16_12.03-e52e9ac675ac")
@@ -50,7 +50,7 @@ dependencies {
     testImplementation(platform("org.junit:junit-bom:$junitVersion"))
     testImplementation("org.junit.jupiter:junit-jupiter-api")
     testImplementation("org.junit.jupiter:junit-jupiter-params")
-    testImplementation("org.wiremock:wiremock-standalone:3.13.2")
+    testImplementation("org.wiremock:wiremock-standalone:3.13.3")
     testImplementation("org.mockito.kotlin:mockito-kotlin:6.4.0")
     testImplementation("no.nav.security:mock-oauth2-server:$mockOAuth2ServerVersion")
     testRuntimeOnly("org.junit.jupiter:junit-jupiter-engine")
