@@ -19,7 +19,7 @@ val Any.log: Logger
  *
  * Kalles fra den filen du ønsker å logge i slik:
  * ```
- * import no.nav.arbeidsgiver.toi.logging.noClassLogger
+ * import no.nav.toi.logging.noClassLogger
  * private val log = noClassLogger()
  * fun myToplevelFunction() {
  *     log.info("yada yada yada")
