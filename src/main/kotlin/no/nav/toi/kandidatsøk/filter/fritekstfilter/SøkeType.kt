@@ -2,6 +2,7 @@ package no.nav.toi.kandidatsøk.filter.fritekstfilter
 
 import no.nav.toi.*
 import no.nav.toi.kandidatsøk.filter.FilterFunksjon
+import no.nav.toi.logging.AuditLogg
 
 sealed interface SøkeType {
     fun erAktiv(): Boolean

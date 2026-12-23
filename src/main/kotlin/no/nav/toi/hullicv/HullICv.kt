@@ -10,7 +10,7 @@ import io.javalin.openapi.OpenApiContent
 import io.javalin.openapi.OpenApiName
 import io.javalin.openapi.OpenApiRequestBody
 import io.javalin.openapi.OpenApiResponse
-import no.nav.toi.AuditLogg
+import no.nav.toi.logging.AuditLogg
 import no.nav.toi.DEFAULT_INDEX
 import no.nav.toi.Rolle
 import no.nav.toi.authenticatedUser
