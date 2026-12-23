@@ -1,14 +1,15 @@
 package no.nav.toi.brukertilgang
 
-import tools.jackson.databind.JsonNode
-import io.javalin.router.JavalinDefaultRoutingApi
 import io.javalin.http.bodyAsClass
 import io.javalin.openapi.*
+import io.javalin.router.JavalinDefaultRoutingApi
 import no.nav.toi.*
 import no.nav.toi.kandidatsøk.ModiaKlient
+import no.nav.toi.logging.log
 import org.opensearch.client.opensearch.OpenSearchClient
 import org.opensearch.client.opensearch.core.SearchResponse
 import org.opensearch.client.opensearch.core.search.Hit
+import tools.jackson.databind.JsonNode
 
 private const val endepunkt = "/api/minekandidatnummer"
 

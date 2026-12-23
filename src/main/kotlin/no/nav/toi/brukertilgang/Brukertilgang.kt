@@ -1,14 +1,16 @@
 package no.nav.toi.brukertilgang
 
-import tools.jackson.databind.JsonNode
-import io.javalin.router.JavalinDefaultRoutingApi
 import io.javalin.http.HttpStatus
 import io.javalin.http.bodyAsClass
 import io.javalin.openapi.*
+import io.javalin.router.JavalinDefaultRoutingApi
 import no.nav.toi.*
 import no.nav.toi.kandidatsøk.ModiaKlient
+import no.nav.toi.logging.TeamLogLogger
+import no.nav.toi.logging.log
 import org.opensearch.client.opensearch.OpenSearchClient
 import org.opensearch.client.opensearch.core.SearchResponse
+import tools.jackson.databind.JsonNode
 
 private const val endepunkt = "/api/brukertilgang"
 
@@ -29,18 +31,23 @@ private data class BrukertilgangRequestDto(
 )
 fun JavalinDefaultRoutingApi.handleBrukertilgang(openSearchClient: OpenSearchClient, modiaKlient: ModiaKlient) {
     post(endepunkt) { ctx ->
-        val secureLog = SecureLog(log)
+        val teamlog = TeamLogLogger(log)
         val authenticatedUser = ctx.authenticatedUser()
         val request = ctx.bodyAsClass<BrukertilgangRequestDto>()
 
         log.info("Oppslag for brukertilgang")
-        secureLog.info("Brukertilgang-request: $request")
+        teamlog.info("Brukertilgang-request: $request")
         val result = when {
-            request.fodselsnummer != null -> openSearchClient.lookupBrukertilgang("fodselsnummer", request.fodselsnummer)
+            request.fodselsnummer != null -> openSearchClient.lookupBrukertilgang(
+                "fodselsnummer",
+                request.fodselsnummer
+            )
+
             request.aktorid != null -> openSearchClient.lookupBrukertilgang("aktorId", request.aktorid)
             request.kandidatnr != null -> openSearchClient.lookupBrukertilgang("kandidatnr", request.kandidatnr)
             else -> {
-                ctx.status(HttpStatus.BAD_REQUEST).result("Bad Request: minst en identifikator (fodselsnummer, aktorid, kandidatnr) must sendes med")
+                ctx.status(HttpStatus.BAD_REQUEST)
+                    .result("Bad Request: minst en identifikator (fodselsnummer, aktorid, kandidatnr) must sendes med")
                 return@post
             }
         }

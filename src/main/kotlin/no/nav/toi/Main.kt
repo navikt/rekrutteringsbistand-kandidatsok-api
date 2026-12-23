@@ -17,6 +17,8 @@ import no.nav.toi.kandidatsøk.ModiaKlient
 import no.nav.toi.kandidatsøk.handleKandidatSøk
 import no.nav.toi.kompetanseforslag.handleKompetanseforslag
 import no.nav.toi.kuberneteshealth.handleHealth
+import no.nav.toi.logging.TeamLogLogger
+import no.nav.toi.logging.log
 import no.nav.toi.logging.noClassLogger
 import no.nav.toi.lookupcv.handleLookupCv
 import no.nav.toi.lookupcv.handleMultipleLookupCv
@@ -30,7 +32,7 @@ import java.util.*
 
 
 private val noClassLogger = noClassLogger()
-private val secureLog = SecureLog(noClassLogger)
+private val teamlog = TeamLogLogger(noClassLogger)
 
 /*
     Oppsett av applikasjon, som kan kjøres av både tester og main-metode.
@@ -157,7 +159,7 @@ private val fakedingsAuthenticationConfiguration = AuthenticationConfiguration(
 
 fun main() {
     noClassLogger.info("Starter app. Dette er ment å logges til vanlig log.")
-    secureLog.info("Starter app. Dette er ment å logges til Securelogs. Hvis du ser dette i den ordinære apploggen er noe galt, og sensitive data kan havne i feil logg.")
+    teamlog.info("Starter app. Dette er ment å logges til Team Logs. Hvis du ser dette i den ordinære apploggen er noe galt, og sensitive data kan havne i feil logg.")
 
     App(
         authenticationConfigurations = listOfNotNull(
@@ -191,7 +193,7 @@ fun main() {
         rekrutteringstreffApiClientId = hentClientIdForPreAuthorizedApp("${getenv("NAIS_CLUSTER_NAME")}:toi:rekrutteringstreff-api"),
     ).start()
 
-    noClassLogger.info("App startet. Dette er ment å logges til den ordinære apploggen.")
+    noClassLogger.info("App startet.")
 }
 
 private data class PreAuthorizedApp(

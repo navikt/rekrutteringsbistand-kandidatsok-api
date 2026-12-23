@@ -1,12 +1,13 @@
 package no.nav.toi.kandidatsammendrag
 
-import tools.jackson.databind.JsonNode
-import io.javalin.router.JavalinDefaultRoutingApi
 import io.javalin.http.bodyAsClass
 import io.javalin.openapi.*
+import io.javalin.router.JavalinDefaultRoutingApi
 import no.nav.toi.*
+import no.nav.toi.logging.log
 import org.opensearch.client.opensearch.OpenSearchClient
 import org.opensearch.client.opensearch.core.SearchResponse
+import tools.jackson.databind.JsonNode
 
 private const val endepunkt = "/api/navn"
 
@@ -60,7 +61,7 @@ fun JavalinDefaultRoutingApi.handleKandidatNavn(
                 )
             )
         } ?: pdlKlient.hentFornavnOgEtternavn(request.fodselsnummer, ctx.authenticatedUser().jwt)
-            ?.let { (fornavn, etternavn) ->
+            ?.let { [fornavn, etternavn] ->
                 ctx.json(KandidatNavnResponsDto(fornavn, etternavn, Kilde.PDL))
             } ?: ctx.status(404)
     }
