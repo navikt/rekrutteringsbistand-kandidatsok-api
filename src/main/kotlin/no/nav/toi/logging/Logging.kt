@@ -41,6 +41,7 @@ fun noClassLogger(): Logger {
  * ```
  * <?xml version="1.0" encoding="UTF-8"?>
  * <configuration>
+ *     <include resource="no/nav/common/audit_log/logback-naudit.xml"/>
  *     <appender name="STDOUT_JSON" class="ch.qos.logback.core.ConsoleAppender">
  *         <encoder class="net.logstash.logback.encoder.LogstashEncoder" />
  *         <filter class="ch.qos.logback.core.filter.EvaluatorFilter">
