@@ -1,6 +1,5 @@
 package no.nav.toi
 
-import tools.jackson.module.kotlin.jacksonObjectMapper
 import io.javalin.Javalin
 import io.javalin.config.JavalinConfig
 import io.javalin.http.HttpStatus.BAD_REQUEST
@@ -11,12 +10,14 @@ import io.javalin.validation.ValidationException
 import no.nav.toi.brukertilgang.handleBrukertilgang
 import no.nav.toi.brukertilgang.handleMinekandidatnummer
 import no.nav.toi.hullicv.handleHullICv
+import no.nav.toi.jobbsokerinfo.handleJobbsokerInfo
 import no.nav.toi.kandidatsammendrag.*
 import no.nav.toi.kandidatstillingsøk.handleLookupKandidatStillingssøk
 import no.nav.toi.kandidatsøk.ModiaKlient
 import no.nav.toi.kandidatsøk.handleKandidatSøk
 import no.nav.toi.kompetanseforslag.handleKompetanseforslag
 import no.nav.toi.kuberneteshealth.handleHealth
+import no.nav.toi.logging.noClassLogger
 import no.nav.toi.lookupcv.handleLookupCv
 import no.nav.toi.lookupcv.handleMultipleLookupCv
 import no.nav.toi.lookupperson.handleLookupPerson
@@ -24,9 +25,7 @@ import no.nav.toi.me.handleMe
 import no.nav.toi.suggest.handleKontorSuggest
 import no.nav.toi.suggest.handleStedSuggest
 import no.nav.toi.suggest.handleSuggest
-import no.nav.toi.jobbsokerinfo.handleJobbsokerInfo
-import org.slf4j.Logger
-import org.slf4j.LoggerFactory
+import tools.jackson.module.kotlin.jacksonObjectMapper
 import java.util.*
 
 
@@ -52,7 +51,7 @@ class App(
     modiaContextHolderScope: String,
     toiLivshendelseScope: String,
     toiLivshendelseUrl: String,
-    private val rekrutteringstreffApiClientId: String 
+    private val rekrutteringstreffApiClientId: String
 ) {
 
     lateinit var javalin: Javalin
@@ -69,7 +68,10 @@ class App(
         AccessTokenClient(azureSecret, azureClientId, modiaContextHolderScope, azureUrl)
     )
 
-    private val livshendelseKlient = LivshendelseKlient(toiLivshendelseUrl, AccessTokenClient(azureSecret, azureClientId, toiLivshendelseScope, azureUrl))
+    private val livshendelseKlient = LivshendelseKlient(
+        toiLivshendelseUrl,
+        AccessTokenClient(azureSecret, azureClientId, toiLivshendelseScope, azureUrl)
+    )
 
     fun configureOpenApi(config: JavalinConfig) {
         val openApiConfiguration = OpenApiPlugin { openApiConfig ->
@@ -207,27 +209,3 @@ private fun hentClientIdForPreAuthorizedApp(applicationName: String): String =
 private fun getenv(key: String) =
     System.getenv(key) ?: throw IllegalArgumentException("Det finnes ingen system-variabel ved navn $key")
 
-
-val Any.log: Logger
-    get() = LoggerFactory.getLogger(this::class.java)
-
-/**
- * Convenience for å slippe å skrive eksplistt navn på Logger når Logger opprettes. Ment å tilsvare Java-måten, hvor
- * Loggernavnet pleier å være pakkenavn+klassenavn på den loggende koden.
- * Brukes til å logging fra Kotlin-kode hvor vi ikke er inne i en klasse, typisk i en "top level function".
- * Kalles fra den filen du ønsker å logg i slik:
- *```
- * import no.nav.yada.noClassLogger
- * private val log: Logger = noClassLogger()
- * fun myTopLevelFunction() {
- *      log.info("yada yada yada")
- *      ...
- * }
- *```
- *
- *@return En Logger hvor navnet er sammensatt av pakkenavnet og filnavnet til den kallende koden
- */
-fun noClassLogger(): Logger {
-    val callerClassName = Throwable().stackTrace[1].className
-    return LoggerFactory.getLogger(callerClassName)
-}
