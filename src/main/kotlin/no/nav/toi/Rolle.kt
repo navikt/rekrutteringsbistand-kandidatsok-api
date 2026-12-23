@@ -1,5 +1,6 @@
 package no.nav.toi
 
+import no.nav.toi.logging.log
 import java.util.*
 
 enum class Rolle {
@@ -21,7 +22,9 @@ data class RolleUuidSpesifikasjon(
         jobbsøkerrettet -> Rolle.JOBBSØKER_RETTET
         arbeidsgiverrettet -> Rolle.ARBEIDSGIVER_RETTET
         utvikler -> Rolle.UTVIKLER
-        else -> { log.warn("Ukjent rolle-UUID: $uuid"); null }
+        else -> {
+            log.warn("Ukjent rolle-UUID: $uuid"); null
+        }
     }
 
     fun rollerForUuider(uuider: Collection<UUID>) = uuider.mapNotNull(::rolleForUuid).toSet()

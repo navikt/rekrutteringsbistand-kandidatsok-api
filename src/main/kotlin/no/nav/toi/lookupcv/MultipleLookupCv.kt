@@ -1,13 +1,14 @@
 package no.nav.toi.lookupcv
 
-import tools.jackson.databind.JsonNode
-import io.javalin.router.JavalinDefaultRoutingApi
 import io.javalin.http.bodyAsClass
 import io.javalin.openapi.*
+import io.javalin.router.JavalinDefaultRoutingApi
 import no.nav.toi.*
 import no.nav.toi.kandidatsøk.ModiaKlient
+import no.nav.toi.logging.log
 import org.opensearch.client.opensearch.OpenSearchClient
 import org.opensearch.client.opensearch.core.SearchResponse
+import tools.jackson.databind.JsonNode
 import java.time.LocalDateTime
 
 private const val endepunkt = "/api/multiple-lookup-cv"
@@ -31,12 +32,12 @@ fun JavalinDefaultRoutingApi.handleMultipleLookupCv(openSearchClient: OpenSearch
         val authenticatedUser = ctx.authenticatedUser()
         authenticatedUser.verifiserAutorisasjon(Rolle.JOBBSØKER_RETTET, Rolle.ARBEIDSGIVER_RETTET, Rolle.UTVIKLER)
 
-        if(authenticatedUser.erEnAvRollene(Rolle.UTVIKLER)) {
+        if (authenticatedUser.erEnAvRollene(Rolle.UTVIKLER)) {
             log.info("Tid brukt på multipleLookupCv 1: ${java.time.Duration.between(startTime, LocalDateTime.now())}")
         }
         val result = openSearchClient.multipleLookupCv(ctx.bodyAsClass<MultipleLookupCvRequestDto>())
 
-        if(authenticatedUser.erEnAvRollene(Rolle.UTVIKLER)) {
+        if (authenticatedUser.erEnAvRollene(Rolle.UTVIKLER)) {
             log.info("Tid brukt på multipleLookupCv 2: ${java.time.Duration.between(startTime, LocalDateTime.now())}")
         }
         val filtrerteKandidater = result.hits().hits().filter { kandidat ->
@@ -45,7 +46,7 @@ fun JavalinDefaultRoutingApi.handleMultipleLookupCv(openSearchClient: OpenSearch
             authenticatedUser.harTilgangTilBruker(orgEnhet, veileder, modiaKlient)
         }
 
-        if(authenticatedUser.erEnAvRollene(Rolle.UTVIKLER)) {
+        if (authenticatedUser.erEnAvRollene(Rolle.UTVIKLER)) {
             log.info("Tid brukt på multipleLookupCv 3: ${java.time.Duration.between(startTime, LocalDateTime.now())}")
         }
 
@@ -57,12 +58,12 @@ fun JavalinDefaultRoutingApi.handleMultipleLookupCv(openSearchClient: OpenSearch
             .aggregations(result.aggregations())
             .build()
 
-        if(authenticatedUser.erEnAvRollene(Rolle.UTVIKLER)) {
+        if (authenticatedUser.erEnAvRollene(Rolle.UTVIKLER)) {
             log.info("Tid brukt på multipleLookupCv 4: ${java.time.Duration.between(startTime, LocalDateTime.now())}")
         }
 
         ctx.json(filtrertSearchResponse.toResponseJson())
-        if(authenticatedUser.erEnAvRollene(Rolle.UTVIKLER)) {
+        if (authenticatedUser.erEnAvRollene(Rolle.UTVIKLER)) {
             log.info("Tid brukt på multipleLookupCv 5: ${java.time.Duration.between(startTime, LocalDateTime.now())}")
         }
     }

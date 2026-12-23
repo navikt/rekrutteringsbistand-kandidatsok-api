@@ -1,5 +1,7 @@
 package no.nav.toi
 
+import no.nav.toi.logging.TeamLogLogger
+import no.nav.toi.logging.log
 import org.ehcache.CacheManager
 import org.ehcache.config.builders.CacheConfigurationBuilder
 import org.ehcache.config.builders.CacheManagerBuilder
@@ -18,7 +20,7 @@ class AccessTokenClient(
     private val scope: String,
     private val azureUrl: String,
 ) {
-    private val secureLog = SecureLog(log)
+    private val teamlog = TeamLogLogger(log)
     private val cache = CacheHjelper().lagCache { fetchAccessToken(it).tilEntry() }
     fun hentAccessToken(innkommendeToken: String) = cache.invoke(innkommendeToken).access_token
 
@@ -40,12 +42,12 @@ class AccessTokenClient(
         val response = try {
             medRetry("fetch access token") { httpClient.send(request, BodyHandlers.ofString()) }
         } catch (e: Exception) {
-            secureLog.error("Noe feil skjedde ved henting av access_token", e)
+            teamlog.error("Noe feil skjedde ved henting av access_token", e)
             throw RuntimeException("Noe feil skjedde ved henting av access_token: ", e)
         }
 
         if (!response.erVellykket()) {
-            secureLog.error("Noe feil skjedde ved henting av access_token. status: ${response.statusCode()} msg: ${response.body()}")
+            teamlog.error("Noe feil skjedde ved henting av access_token. status: ${response.statusCode()} msg: ${response.body()}")
             throw RuntimeException("Noe feil skjedde ved henting av access_token, status ${response.statusCode()}")
         }
         return httpKlientMapper.readValue(response.body())

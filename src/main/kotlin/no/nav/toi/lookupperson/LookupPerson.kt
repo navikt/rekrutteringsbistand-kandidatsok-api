@@ -1,29 +1,18 @@
 package no.nav.toi.lookupperson
 
-import tools.jackson.databind.JsonNode
-import io.javalin.router.JavalinDefaultRoutingApi
 import io.javalin.http.Context
 import io.javalin.http.bodyAsClass
-import io.javalin.openapi.HttpMethod
-import io.javalin.openapi.OpenApi
-import io.javalin.openapi.OpenApiContent
-import io.javalin.openapi.OpenApiRequestBody
-import io.javalin.openapi.OpenApiResponse
-import no.nav.toi.DEFAULT_INDEX
-import no.nav.toi.Rolle
-import no.nav.toi.authenticatedUser
-import no.nav.toi.includes
-import no.nav.toi.noClassLogger
-import no.nav.toi.query_
-import no.nav.toi.search
-import no.nav.toi.source_
-import no.nav.toi.term_
-import no.nav.toi.value
+import io.javalin.openapi.*
+import io.javalin.router.JavalinDefaultRoutingApi
+import no.nav.toi.*
+import no.nav.toi.logging.noClassLogger
 import org.opensearch.client.opensearch.OpenSearchClient
 import org.opensearch.client.opensearch.core.SearchResponse
+import tools.jackson.databind.JsonNode
+
+private val log = noClassLogger()
 
 private const val endepunkt = "/api/lookup-person"
-private val log = noClassLogger()
 
 fun JavalinDefaultRoutingApi.handleLookupPerson(openSearchClient: OpenSearchClient) {
     post(endepunkt, handleLookupPersonFraOpensearch(openSearchClient))
